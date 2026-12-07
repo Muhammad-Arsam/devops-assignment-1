@@ -1,3 +1,8 @@
+Name: Muhammad Arsam
+ID: 65588
+GitHub repo: https://github.com/Muhammad-Arsam/devops-assignment-1
+My PR to my partner: https://github.com/M-ali-imran-2003/devops-assignment-1/pull/2
+Partner's PR to me: https://github.com/Muhammad-Arsam/devops-assignment-1/pull/2
 
 
 ## Part 1
@@ -627,3 +632,216 @@ Explanation:
 I created a key pair with ssh-keygen and installed the public key with ssh-copy-id. After that, ssh logged me in without asking for a password. I copied hello-from-arsam.txt to my home directory with scp, and authorized_keys contains my public key.
 
 The private key (id_devops, without .pub) must stay secret. Only the public key (.pub) is shared. If someone gets my private key, they can log in as me on every machine that trusts my public key, and I would have to remove the key from authorized_keys and create a new key pair.
+
+## Part 6
+
+### Part 6, Task 1
+
+Script `scripts/sys_report.sh`:
+
+```bash
+#!/bin/bash
+# Prints a short system report
+
+HOSTNAME_VAL=$(hostname)
+DATE_VAL=$(date +%Y-%m-%d)
+
+echo "Hostname: $HOSTNAME_VAL"
+echo "Date: $DATE_VAL"
+echo "Current user: $(whoami)"
+echo "Disk usage of /:"
+df -h /
+```
+
+Commands:
+
+```
+chmod +x scripts/*.sh
+./scripts/sys_report.sh
+```
+
+Output:
+
+```
+Hostname: DESKTOP-C6DPITS
+Date: 2026-12-07
+Current user: arsam
+Disk usage of /:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sdd       1007G  2.0G  954G   1% /
+```
+
+![Part 6 Task 1](screenshots/p6t1.png)
+
+Explanation:
+
+The script stores the hostname and today's date (YYYY-MM-DD) in variables using command substitution `$(...)`. It then prints them together with the current user and the disk usage of `/` from `df -h /`.
+
+### Part 6, Task 2
+
+Script `scripts/backup_linux.sh`:
+
+```bash
+#!/bin/bash
+# Backs up ~/assignment/linux into ~/assignment/backups
+
+SOURCE_DIR="$HOME/assignment/linux"
+BACKUP_DIR="$HOME/assignment/backups"
+STAMP=$(date +%Y-%m-%d-%H%M)
+
+if [ ! -d "$SOURCE_DIR" ]; then
+    echo "Error: source folder $SOURCE_DIR does not exist" >&2
+    exit 1
+fi
+
+mkdir -p "$BACKUP_DIR"
+tar -czf "$BACKUP_DIR/linux-$STAMP.tar.gz" -C "$HOME/assignment" linux
+echo "Backup created: $BACKUP_DIR/linux-$STAMP.tar.gz"
+```
+
+Commands:
+
+```
+./scripts/backup_linux.sh
+echo $?
+ls ~/assignment/backups
+tar -tzf ~/assignment/backups/linux-2026-12-07-2248.tar.gz
+mv ~/assignment/linux ~/assignment/linux_old
+./scripts/backup_linux.sh
+echo $?
+mv ~/assignment/linux_old ~/assignment/linux
+ls ~/assignment
+```
+
+Output:
+
+```
+Backup created: /home/arsam/assignment/backups/linux-2026-12-07-2251.tar.gz
+0
+linux-2026-12-07-2248.tar.gz  linux-2026-12-07-2251.tar.gz
+linux/
+linux/run.sh
+linux/report.txt
+linux/data/
+linux/data/reports/
+linux/data/archive/
+linux/server.log
+Error: source folder /home/arsam/assignment/linux does not exist
+1
+backups  linux
+```
+
+![Part 6 Task 2](screenshots/p6t2.png)
+
+Explanation:
+
+The script saves the source and backup paths and a timestamp in the format YYYY-MM-DD-HHMM. If the source folder does not exist, it prints an error to stderr and exits with code 1. Otherwise it creates the backup folder with `mkdir -p` (so it works even if the folder is missing) and makes a compressed archive with `tar -czf`. The first run exited with code 0 and the archive contents show the `linux` folder. After I renamed the source folder, the second run printed the error and returned exit code 1. I then renamed the folder back.
+
+### Part 6, Task 3
+
+Script `scripts/site_check.sh`:
+
+```bash
+#!/bin/bash
+# Checks whether the local web server answers with HTTP 200
+
+STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost)
+
+if [ "$STATUS" -eq 200 ]; then
+    echo "OK"
+else
+    echo "FAIL $STATUS"
+    exit 1
+fi
+```
+
+Commands:
+
+```
+sudo systemctl start apache2
+./scripts/site_check.sh
+echo $?
+sudo systemctl stop apache2
+./scripts/site_check.sh
+echo $?
+sudo systemctl start apache2
+```
+
+Output:
+
+```
+OK
+0
+FAIL 000
+1
+```
+
+![Part 6 Task 3](screenshots/p6t3.png)
+
+Explanation:
+
+`curl -s -o /dev/null -w "%{http_code}"` stays silent, throws away the page and prints only the HTTP status code. With apache2 running the code was 200, so the script printed OK and exited with 0. With apache2 stopped, curl could not connect and returned 000, so the script printed `FAIL 000` and exited with code 1.
+
+### Part 6, Task 4
+
+Commands:
+
+```
+crontab -e
+tail ~/assignment/cron.log
+crontab -l
+```
+
+Line added to the crontab:
+
+```
+*/2 * * * * /home/arsam/devops-assignment-1/scripts/site_check.sh >> /home/arsam/assignment/cron.log 2>&1
+```
+
+Output of `tail ~/assignment/cron.log`:
+
+```
+OK
+OK
+```
+
+Output of `crontab -l`:
+
+```
+# Edit this file to introduce tasks to be run by cron.
+#
+# Each task to run has to be defined through a single line
+# indicating with different fields when the task will be run
+# and what command to run for the task
+#
+# To define the time you can provide concrete values for
+# minute (m), hour (h), day of month (dom), month (mon),
+# and day of week (dow) or use '*' in these fields (for 'any').
+#
+# Notice that tasks will be started based on the cron's system
+# daemon's notion of time and timezones.
+#
+# Output of the crontab jobs (including errors) is sent through
+# email to the user the crontab file belongs to (unless redirected).
+#
+# For example, you can run a backup of all your user accounts
+# at 5 a.m every week with:
+# 0 5 * * 1 tar -zcf /var/backups/home.tgz /home/
+#
+# For more information see the manual pages of crontab(5) and cron(8)
+#
+# m h  dom mon dow   command
+
+*/2 * * * * /home/arsam/devops-assignment-1/scripts/site_check.sh >> /home/arsam/assignment/cron.log 2>&1
+```
+
+![Part 6 Task 4 crontab](screenshots/p6t4.png)
+
+Explanation:
+
+`*/2 * * * *` means "every 2 minutes". The script path is absolute, because cron does not run in my current folder. `>> cron.log 2>&1` appends the normal output to the log file and also redirects errors (stderr) into the same file. After waiting more than 4 minutes the log contained two OK lines, so cron ran the script at least twice.
+
+Crontab time fields (written only, not installed):
+
+- (a) Every day at 14:30: `30 14 * * *`
+- (b) Every Monday to Friday at 06:00: `0 6 * * 1-5`
