@@ -396,3 +396,55 @@ Explanation:
 
 <<<<<<< HEAD marks the start of the version from the current branch (main, which already had branch-a merged). ======= separates the two versions. >>>>>>> branch-b marks the end of the version coming from branch-b. Git could not solve this by itself because both branches changed the same line in different ways from the same starting point, and Git cannot know which version is correct. I fixed it by keeping both greetings, removing the marker lines, and committing.
 
+
+### Part 4, Task 3
+
+My pull request to my partner (M-ali-imran-2003):
+
+https://github.com/M-ali-imran-2003/devops-assignment-1/pull/2
+
+![Part 4 Task 3 my PR](screenshots/p4t3a.png)
+
+My partner's pull request to my repository:
+
+https://github.com/Muhammad-Arsam/devops-assignment-1/pull/2
+
+![Part 4 Task 3 my review](screenshots/p4t3b.png, p4t3c.png)
+
+Explanation:
+
+I forked my partner's repository (I renamed my fork because I already had a repository with the same name), created the branch add-arsam-tip, added tips/arsam.md with three lines of DevOps advice, pushed the branch and opened a pull request with a title and a description. I reviewed my partner's pull request: I left one comment on a specific line and a second comment in the review, then approved it and merged it. After that I ran git pull and tips/ali.md appeared in my repository.
+
+### Part 4, Task 4
+
+Commands:
+
+echo "Part 6 notes: scripts and cron done." >> notes.md
+git commit -am "Add Part 6 notes. Closes #1"
+git push
+
+
+Output:
+
+[main 6e616b9] Add Part 6 notes. Closes #1
+1 file changed, 1 insertion(+)
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (3/3), 348 bytes | 69.00 KiB/s, done.
+Total 3 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To github.com:Muhammad-Arsam/devops-assignment-1.git
+9679aa0..6e616b9 main -> main
+
+
+Link to the closed issue:
+
+https://github.com/Muhammad-Arsam/devops-assignment-1/issues/1
+
+![Part 4 Task 4](screenshots/p4t4.png)
+
+Explanation:
+
+I created the issue "Add Part 6 notes" with the label documentation. When I pushed a commit to main with Closes #1 in the message, GitHub closed the issue automatically.
