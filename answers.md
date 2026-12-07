@@ -448,3 +448,76 @@ https://github.com/Muhammad-Arsam/devops-assignment-1/issues/1
 Explanation:
 
 I created the issue "Add Part 6 notes" with the label documentation. When I pushed a commit to main with Closes #1 in the message, GitHub closed the issue automatically.
+
+## Part 5
+
+### Part 5, Task 1
+
+Commands:
+
+systemctl status apache2 --no-pager
+sudo systemctl stop apache2
+systemctl status apache2 --no-pager
+systemctl is-active apache2
+sudo systemctl start apache2
+sudo systemctl enable apache2
+systemctl is-enabled apache2
+journalctl -u apache2 --since today --no-pager
+
+
+Output (status before stopping):
+
+● apache2.service - The Apache HTTP Server
+Loaded: loaded (/usr/lib/systemd/system/apache2.service; enabled; preset: enabled)
+Active: active (running) since Mon 2026-12-07 18:54:14 PKT; 3h 3min ago
+Invocation: fadf39cb052740b5b1af79463047957e
+Docs: https://httpd.apache.org/docs/2.4/
+Main PID: 159 (apache2)
+Status: "Total requests: 0; Idle/Busy workers 100/0;Requests/sec: 0; Bytes served/sec: 0 B/sec"
+Tasks: 55 (limit: 4611)
+Memory: 7.3M (peak: 8.2M)
+CPU: 3.041s
+CGroup: /system.slice/apache2.service
+├─159 /usr/sbin/apache2 -k start -DFOREGROUND
+├─317 /usr/sbin/apache2 -k start -DFOREGROUND
+└─318 /usr/sbin/apache2 -k start -DFOREGROUND
+
+
+Output (after stopping, proof that it is stopped):
+
+○ apache2.service - The Apache HTTP Server
+Loaded: loaded (/usr/lib/systemd/system/apache2.service; enabled; preset: enabled)
+Active: inactive (dead) since Mon 2026-12-07 22:00:19 PKT; 32s ago
+Duration: 27.797s
+Invocation: b6c4b5c08eae4a9e865b845340f98683
+Docs: https://httpd.apache.org/docs/2.4/
+Process: 1923 ExecStart=/usr/sbin/apachectl start (code=exited, status=0/SUCCESS)
+Process: 1994 ExecStop=/usr/sbin/apachectl graceful-stop (code=exited, status=0/SUCCESS)
+Main PID: 1923 (code=exited, status=0/SUCCESS)
+Status: "Total requests: 0; Idle/Busy workers 100/0;Requests/sec: 0; Bytes served/sec: 0 B/sec"
+Mem peak: 7.7M
+CPU: 720ms
+inactive
+
+
+![Part 5 Task 1 stopped](screenshots/p5t1a.png)
+
+Output (start, enable, is-enabled and today's journal):
+
+Synchronizing state of apache2.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable apache2
+enabled
+Dec 07 21:59:51 DESKTOP-C6DPITS systemd[1]: Starting apache2.service - The Apache HTTP Server...
+Dec 07 21:59:51 DESKTOP-C6DPITS systemd[1]: Started apache2.service - The Apache HTTP Server.
+Dec 07 22:00:19 DESKTOP-C6DPITS systemd[1]: Stopping apache2.service - The Apache HTTP Server...
+Dec 07 22:00:19 DESKTOP-C6DPITS systemd[1]: apache2.service: Deactivated successfully.
+Dec 07 22:00:19 DESKTOP-C6DPITS systemd[1]: Stopped apache2.service - The Apache HTTP Server.
+Dec 07 22:02:17 DESKTOP-C6DPITS systemd[1]: Starting apache2.service - The Apache HTTP Server...
+Dec 07 22:02:18 DESKTOP-C6DPITS systemd[1]: Started apache2.service - The Apache HTTP Server.
+
+
+![Part 5 Task 1 enabled and journal](screenshots/p5t1b.png)
+
+Explanation:
+
+systemctl start runs the service right now, but it will not come back after a reboot. systemctl enable makes the service start automatically at boot, but it does not start it right now.
