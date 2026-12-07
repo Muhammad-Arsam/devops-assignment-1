@@ -521,3 +521,110 @@ Dec 07 22:02:18 DESKTOP-C6DPITS systemd[1]: Started apache2.service - The Apache
 Explanation:
 
 systemctl start runs the service right now, but it will not come back after a reboot. systemctl enable makes the service start automatically at boot, but it does not start it right now.
+
+### Part 5, Task 2
+
+Commands (terminal 1):
+
+export APP_ENV=staging
+echo $APP_ENV
+printenv APP_ENV
+
+
+Output (terminal 1):
+
+staging
+staging
+
+
+![Part 5 Task 2 terminal 1](screenshots/p5t2a.png)
+
+Commands (new terminal 2):
+
+echo $APP_ENV
+printenv APP_ENV
+
+
+Output (terminal 2):
+
+![Part 5 Task 2 terminal 2](screenshots/p5t2b.png)
+
+Explanation:
+
+In the first terminal the variable showed staging. In the new terminal it was empty, because export only sets the variable in the current shell and its child processes, and a new terminal is a different shell. To make it permanent, I would add export APP_ENV=staging to ~/.bashrc.
+
+### Part 5, Task 3
+
+I could not reach a partner's machine from WSL, so I used ssh localhost, as the assignment allows.
+
+Commands:
+
+systemctl is-active ssh
+hostname -I
+ssh-keygen -t ed25519 -f ~/.ssh/id_devops
+ssh-copy-id -i ~/.ssh/id_devops.pub $USER@localhost
+ssh -i ~/.ssh/id_devops localhost
+exit
+cd /tmp && echo "hi from arsam" > hello-from-arsam.txt
+scp -i ~/.ssh/id_devops hello-from-arsam.txt localhost:~/
+ls ~/hello-from-arsam.txt
+cat ~/.ssh/authorized_keys
+
+
+Output (IP address, key pair, key installation and password-less login):
+
+active
+192.168.95.26
+Generating public/private ed25519 key pair.
+Enter passphrase for "/home/arsam/.ssh/id_devops" (empty for no passphrase):
+Enter same passphrase again:
+Your identification has been saved in /home/arsam/.ssh/id_devops
+Your public key has been saved in /home/arsam/.ssh/id_devops.pub
+The key fingerprint is:
+SHA256:TaYHYs1SiQEhTKjJvagoCX9YO6xRgMlj4ru7R3xof3w arsam@DESKTOP-C6DPITS
+/usr/bin/ssh-copy-id: INFO: Source of key(s) to be installed: "/home/arsam/.ssh/id_devops.pub"
+The authenticity of host 'localhost (127.0.0.1)' can't be established.
+ED25519 key fingerprint is: SHA256:O7hkk1aazJ0ybd1XAHuelLesc4xv/t0EPhJdaRnLf/s
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+/usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
+/usr/bin/ssh-copy-id: INFO: 1 key(s) remain to be installed -- if you are prompted now it is to install the new keys
+arsam@localhost's password:
+
+Number of key(s) added: 1
+
+Now try logging into the machine, with: "ssh -i /home/arsam/.ssh/id_devops 'arsam@localhost'"
+and check to make sure that only the key(s) you wanted were added.
+
+Welcome to Ubuntu 26.04.1 LTS (GNU/Linux 6.18.58.1-microsoft-standard-WSL2 x86_64)
+
+System information as of Mon Dec 7 22:14:27 PKT 2026
+
+System load: 0.13 Processes: 38
+Usage of /: 0.2% of 1006.85GB Users logged in: 1
+Memory usage: 10% IPv4 address for eth0: 192.168.95.26
+Swap usage: 0%
+
+arsam@DESKTOP-C6DPITS:~$ exit
+logout
+Connection to localhost closed.
+
+
+![Part 5 Task 3 keys and login](screenshots/p5t3a.png)
+
+![Part 5 Task 3 password-less login](screenshots/p5t3a2.png)
+
+Output (scp and authorized_keys):
+
+hello-from-arsam.txt 100% 14 6.5KB/s 00:00
+/home/arsam/hello-from-arsam.txt
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKVm4q0neDlUN63dNGtYyYrxPCtU3Krl57+zQ+C8maSv arsam@DESKTOP-C6DPITS
+
+
+![Part 5 Task 3 scp and authorized_keys](screenshots/p5t3b.png)
+
+Explanation:
+
+I created a key pair with ssh-keygen and installed the public key with ssh-copy-id. After that, ssh logged me in without asking for a password. I copied hello-from-arsam.txt to my home directory with scp, and authorized_keys contains my public key.
+
+The private key (id_devops, without .pub) must stay secret. Only the public key (.pub) is shared. If someone gets my private key, they can log in as me on every machine that trusts my public key, and I would have to remove the key from authorized_keys and create a new key pair.
