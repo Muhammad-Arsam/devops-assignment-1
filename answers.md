@@ -409,7 +409,8 @@ My partner's pull request to my repository:
 
 https://github.com/Muhammad-Arsam/devops-assignment-1/pull/2
 
-![Part 4 Task 3 my review](screenshots/p4t3b.png, p4t3c.png)
+![Part 4 Task 3 my review](screenshots/p4t3b.png)
+![Part 4 Task 3 my review](screenshots/p4t3c.png)
 
 Explanation:
 
@@ -611,8 +612,6 @@ Connection to localhost closed.
 
 
 ![Part 5 Task 3 keys and login](screenshots/p5t3a.png)
-
-![Part 5 Task 3 password-less login](screenshots/p5t3a2.png)
 
 Output (scp and authorized_keys):
 
