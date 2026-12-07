@@ -1,4 +1,4 @@
-# Answers
+
 
 ## Part 1
 
@@ -181,3 +181,133 @@ Fetched 1438 kB in 13s (114 kB/s)
 Explanation:
 
 With sudo I get admin rights only for the single command that needs it, so a typo cannot damage the whole system. It also asks for my password and records who ran what. A root shell gives full power to every command I type, which is much riskier.
+
+## Part 3
+
+### Part 3, Task 1
+
+Commands:
+git config user.name
+git config user.email
+
+
+Output:
+
+Muhammad Arsam
+mohd.arsam11@gmail.com
+
+
+![Part 3 Task 1](screenshots/p3t1.png)
+
+Explanation:
+
+I created the folder devops-assignment-1, started the repository with git init -b main and set my name and email with git config. The two commands above show the saved values.
+
+### Part 3, Task 2
+
+Commands:
+
+git status
+git add .
+git commit -m "Part 3: initial commit with README, answers and .gitignore"
+git status
+
+
+Output:
+
+On branch main
+
+No commits yet
+
+Untracked files:
+(use "git add <file>..." to include in what will be committed)
+.gitignore
+README.md
+answers.md
+screenshots/
+scripts/
+tips/
+
+nothing added to commit but untracked files present (use "git add" to track)
+[main (root-commit) a9e81f4] Part 3: initial commit with README, answers and .gitignore
+8 files changed, 5 insertions(+)
+create mode 100644 .gitignore
+create mode 100644 README.md
+create mode 100644 answers.md
+create mode 100644 screenshots/.gitkeep
+create mode 100644 screenshots/p3t1.png
+create mode 100644 screenshots/p3t2.png
+create mode 100644 scripts/.gitkeep
+create mode 100644 tips/.gitkeep
+On branch main
+nothing to commit, working tree clean
+
+
+![Part 3 Task 2](screenshots/p3t2.png)
+
+Explanation:
+
+The .gitignore file tells Git to skip files that match *.log, tmp/ and .env. That is why server.log, tmp/ and .env do not appear in git status and were not committed. This keeps logs, temporary files and secrets out of the repository.
+
+### Part 3, Task 3
+
+Commands:
+
+echo "This repo holds my DevOps Assignment 1 work." >> README.md
+git status
+git add README.md
+git status
+git commit -m "Part 3: update README"
+git status
+
+
+Output:
+
+On branch main
+Changes not staged for commit:
+(use "git add <file>..." to update what will be committed)
+(use "git restore <file>..." to discard changes in working directory)
+modified: README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+On branch main
+Changes to be committed:
+(use "git restore --staged <file>..." to unstage)
+modified: README.md
+
+[main a540da5] Part 3: update README
+1 file changed, 1 insertion(+)
+On branch main
+nothing to commit, working tree clean
+
+
+Explanation:
+
+- After editing README.md, the change is only in the working directory (modified, not staged).
+- After git add, the change is in the staging area (Changes to be committed).
+- After git commit, the change is saved in the repository (working tree clean).
+
+### Part 3, Task 4
+
+Commands:
+
+git remote -v
+git log --oneline
+
+
+Output:
+
+origin git@github.com:Muhammad-Arsam/devops-assignment-1.git (fetch)
+origin git@github.com:Muhammad-Arsam/devops-assignment-1.git (push)
+1d107c6 (HEAD -> main, origin/main) Part 2: Linux command line answers
+4ca0857 Part 1: complete answers with tools, CALMS actions and DORA
+67a94b5 Part 1: DevOps concepts answers
+a540da5 Part 3: update README
+a9e81f4 Part 3: initial commit with README, answers and .gitignore
+
+
+![Part 3 Task 4](screenshots/p3t4.png)
+
+Explanation:
+
+I created an empty public repository on GitHub, added it as origin using the SSH URL and pushed main with git push -u origin main. The log shows my commits so far.
