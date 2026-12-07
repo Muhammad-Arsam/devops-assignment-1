@@ -311,3 +311,37 @@ a9e81f4 Part 3: initial commit with README, answers and .gitignore
 Explanation:
 
 I created an empty public repository on GitHub, added it as origin using the SSH URL and pushed main with git push -u origin main. The log shows my commits so far.
+
+## Part 4
+
+### Part 4, Task 1
+
+Commands:
+
+git switch -c add-notes
+echo "# Notes" > notes.md
+git add notes.md
+git commit -m "Add notes.md"
+echo "DevOps is culture plus automation." >> notes.md
+git commit -am "Edit notes.md"
+git switch main
+git merge add-notes
+git branch -d add-notes
+git log --oneline --graph
+
+
+Output:
+45f0008 (HEAD -> main) Edit notes.md
+68ceb5f Add notes.md
+32c0ede (origin/main) Part 3: Git and GitHub answers
+1d107c6 Part 2: Linux command line answers
+4ca0857 Part 1: complete answers with tools, CALMS actions and DORA
+67a94b5 Part 1: DevOps concepts answers
+a540da5 Part 3: update README
+a9e81f4 Part 3: initial commit with README, answers and .gitignore
+
+![Part 4 Task 1](screenshots/p4t1.png)
+
+Explanation:
+
+Yes, it was a fast-forward merge. main had no new commits after I created add-notes, so Git only moved the main pointer forward to the last commit of the branch. It did not need to create a merge commit, which is why the graph is a straight line.
