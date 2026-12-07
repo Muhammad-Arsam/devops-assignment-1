@@ -345,3 +345,54 @@ a9e81f4 Part 3: initial commit with README, answers and .gitignore
 Explanation:
 
 Yes, it was a fast-forward merge. main had no new commits after I created add-notes, so Git only moved the main pointer forward to the last commit of the branch. It did not need to create a merge commit, which is why the graph is a straight line.
+
+### Part 4, Task 2
+
+Commands:
+
+echo "Hello from main" > greeting.txt
+git add greeting.txt
+git commit -m "Add greeting.txt"
+git switch -c branch-a
+echo "Hello from A" > greeting.txt
+git commit -am "Change greeting to A"
+git switch main
+git switch -c branch-b
+echo "Hello from B" > greeting.txt
+git commit -am "Change greeting to B"
+git switch main
+git merge branch-a
+git merge branch-b
+cat greeting.txt
+
+
+![Part 4 Task 2 conflict](screenshots/p4t2a.png)
+
+The file with the conflict markers:
+<<<<<<< HEAD
+Hello from A
+
+Hello from B
+
+branch-b
+
+
+![Part 4 Task 2 markers](screenshots/p4t2b.png)
+
+Resolution commands:
+
+printf 'Hello from A\nHello from B\n' > greeting.txt
+git add greeting.txt
+git commit -m "Resolve merge conflict: keep both greetings"
+
+
+Resolved file:
+
+Hello from A
+Hello from B
+
+
+Explanation:
+
+<<<<<<< HEAD marks the start of the version from the current branch (main, which already had branch-a merged). ======= separates the two versions. >>>>>>> branch-b marks the end of the version coming from branch-b. Git could not solve this by itself because both branches changed the same line in different ways from the same starting point, and Git cannot know which version is correct. I fixed it by keeping both greetings, removing the marker lines, and committing.
+
